@@ -188,7 +188,7 @@ function jsonld(path, im){
   const blocks = [];
   blocks.push({"@context":"https://schema.org","@type":"WebSite","name":"DEWGRAVE","url":SITE,"description":DEF.d,
     "potentialAction":{"@type":"SearchAction","target":SITE+"/gallery?q={q}","query-input":"required name=q"}});
-  blocks.push({"@context":"https://schema.org","@type":"Organization","name":"DEWGRAVE","url":SITE,"logo":SITE+"/og/section-home.png","description":"DEWGRAVE is the archive of Will Dewgrave \u2014 fifty-three ink works and four books, every document and art piece hosted and summarised.","founder":{"@type":"Person","name":"Will Dewgrave"}});
+  blocks.push({"@context":"https://schema.org","@type":"Organization","name":"DEWGRAVE","url":SITE,"logo":{"@type":"ImageObject","url":SITE+"/og/section-home.png","width":1200,"height":630},"description":"DEWGRAVE is the archive of Will Dewgrave \u2014 fifty-three ink works and four books, every document and art piece hosted and summarised.","founder":{"@type":"Person","name":"Will Dewgrave"}});
   if(im && im.type==="art"){
     blocks.push({"@context":"https://schema.org","@type":"VisualArtwork","name":im.row.title,"creator":{"@type":"Person","name":"Will Dewgrave"},
       "artform":"Ink drawing","url":SITE+path,"image":SITE+"/art/full/"+im.row.slug+".webp","description":im.row.summary,"isFamilyFriendly":!im.row.nsfw});
