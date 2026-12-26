@@ -193,11 +193,16 @@ function jsonld(path, im){
     blocks.push({"@context":"https://schema.org","@type":"VisualArtwork","name":im.row.title,"creator":{"@type":"Person","name":"Will Dewgrave"},
       "artform":"Ink drawing","url":SITE+path,"image":SITE+"/art/full/"+im.row.slug+".webp","description":im.row.summary,"isFamilyFriendly":!im.row.nsfw});
     {
-      // Every art page gets Product schema; offers are added only when a print price exists.
+      // Product schema ONLY for a piece with a real print price. Google's Product
+      // rich result requires one of offers / review / aggregateRating, so a
+      // priceless piece emitting a bare Product is a "critical" GSC error
+      // ("Either 'offers', 'review' or 'aggregateRating' should be specified").
+      // Priced pieces get a valid Offer; priceless pieces stay VisualArtwork only
+      // - correct for an art archive, and valid to Google.
       const _p=(im.row.for_sale && im.row.print_price)?String(im.row.print_price).replace(/[^0-9.]/g,""):"";
-      const _prod={"@context":"https://schema.org","@type":"Product","name":im.row.title,"image":SITE+"/art/full/"+im.row.slug+".webp","description":im.row.summary,"url":SITE+path,"brand":{"@type":"Brand","name":"DEWGRAVE"},"category":"Art print"};
-      if(_p) _prod.offers={"@type":"Offer","price":_p,"priceCurrency":"CAD","availability":"https://schema.org/InStock","url":im.row.print_url||(SITE+path)};
-      blocks.push(_prod);
+      if(_p){
+        blocks.push({"@context":"https://schema.org","@type":"Product","name":im.row.title,"image":SITE+"/art/full/"+im.row.slug+".webp","description":im.row.summary,"url":SITE+path,"brand":{"@type":"Brand","name":"DEWGRAVE"},"category":"Art print","offers":{"@type":"Offer","price":_p,"priceCurrency":"CAD","availability":"https://schema.org/InStock","url":im.row.print_url||(SITE+path)}});
+      }
     }
   } else if(im && im.type==="writing"){
     blocks.push({"@context":"https://schema.org","@type":"Book","name":im.row.title,"author":{"@type":"Person","name":"Will Dewgrave"},
